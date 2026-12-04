@@ -55,7 +55,7 @@ def delete_customer(customer_id):
 
 
 def create_serviceTable():
-    connect = sqlite3.connect("car_service.db)
+    connect = sqlite3.connect("car_service.db")
                               
     cursor = connect.cursor()
     
@@ -74,14 +74,11 @@ def save_service(service_name, price):
     
     cursor = connect.cursor()
     
-    cursor.execute("INSERT INTO Services (service_name, 
-price) VALUES (?,?)" (price, service_name))
+    cursor.execute("INSERT INTO Services (service_name, price) VALUES (?,?)" (price, service_name))
 
     connect.commit()
     
     connect.close()
-
-create_serviceTable()
 
 def get_Services():
 
@@ -91,14 +88,31 @@ def get_Services():
     
     cursor.execute("SELECT * FROM Services")
     
-    records = cursor.fetchall())
+    records = cursor.fetchall()
     
     connect.close()
     
     return records 
 
-save_service("Oil Change", 49.99)
-print(get_Services)
+def update_service(service_id, service_name, price):
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+
+    cursor.execute("""UPDATE Services
+        SET service_name = ?, price = ?
+        WHERE service_id = ?""", (service_name, price, service_id))
+    connect.commit()
+    connect.close()
+
+def delete_service():
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+
+    cursor.execute("""DELETE FROM Services
+        WHERE service_id = ?""", (service_id, ))
+    connect.commit()
+    connect.close()
+
 
 
 
