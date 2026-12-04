@@ -24,3 +24,22 @@ def open_service_window(parent):
 
   button_frame = tk.Frame(service_window)
   button_frame.pack(pady=20)
+
+def add_service():
+  name = service_entry.get()
+  price = price_entry.get()
+
+if not name.strip():
+  messagebox.showwarnning("Please enter a service name.")
+    return
+  if not price.strip():
+    messagebox.showwarning("Please enter a price.")
+      return
+    save_service(name, price)
+    messagebox.showinfo("Service Saved.")
+    refresh_services()
+    service_entry.delete(0, tk.END)
+    price_entry.delete(0, tk.END)
+  add_service_button = tk.Button(service_window, text="Add Service", command= add_service)
+  add_service_button.pack(pady=5)
+  
