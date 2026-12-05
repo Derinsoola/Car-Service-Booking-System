@@ -58,3 +58,64 @@ def refresh_Services():
   for i in item:
     service_data.insert("", "end", values=Service)
   refresh_services()
+
+def choose_service():
+  selected = service_data.selection()
+  if not selected:
+    messagebox.showwarning("Please select a service.")
+      return
+  service_info = service_data.item(selected[0], "values")
+  service.delete(0, tk.END)
+  service_entry.insert(0, service_info[1])
+  price_entry.delete(0, tk.END)
+  price_entry.insert(0,service_info[2])
+
+select_button = tk.Button("Select Service", command=select_service)
+select_button.pack(side= tk.LEFT,padx=10)
+
+
+def select_service():
+  selected = service_data.selection()
+  if not selected:
+    messagebox.showwarning("Please select a service")
+      return
+  #
+  service_info = service_data.item(selected[0], "values")
+  service_entry.delete(0, tk.END)
+  service_entry.insert(0, service_info[1])
+  price_entry.delete(0, tk.END)
+  price_entry.insert(0, service_info[2])
+
+select_button = tk.Button( button_frame, text="Select_Service", command=select_service)
+select_button.pack(side=tk.LEFT, padx=10)
+
+
+def edit_service():
+  selected = service_data.selection()
+  if not selected:
+    messagebox.showwarning("Please select a service:")
+      return
+
+  service_info = service_data.item(selected[0], "values")
+  service_id = service_info[0]
+  name = service_entry.get()
+  price = price_entry.get()
+
+  if not name.strip():
+    messagebox.showwarning("Please enter service name.")
+      return
+  if not price.strip():
+    messagebox.showwarning("Please enter a price.")
+      return
+  
+  update_service(service_id, name, price)
+  refresh_services()
+  messagebox.showinfo("Service Updated!")
+  service_entry.delete( 0, tk.END)
+  price_entry.deleted(), tk.END)
+
+edit_button = tk.Button(button_frame, text="Edit Service:", command=edit_service)
+edit_button.pack(side = tk.LEFT, padx=10)
+
+def remove_service():
+  
