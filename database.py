@@ -171,5 +171,6 @@ def delete_appointment(appointment_id):
     #removing selected appointment
     cursor.execute("""DELETE FROM Appointments
         WHERE appointment_id = ?""", (appointment_id,)))
+    connect.commit()
     connect.close()
                     
