@@ -147,7 +147,7 @@ def get_appointments():
     Appointments.appointment_id, Customers.name, Services.service_name,
     Appointments.appointment_date
         FROM Appointments
-        JOIN Customers ON Appointments.customer_id = Customers.id
+        JOIN Customers ON Appointments.customer_id = Customers.customer_id
         JOIN Services ON Appointments.service_id = Services.service_id""")
     records = cursor.fetchall() 
     connect.close()
