@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 from database import save_customer, get_all_customers, update_customer, delete_customer
+from services import open_service_window
 
 window =  tk.Tk()
 window.title("Car Service Booking System")
@@ -141,6 +142,9 @@ def open_customer_window():
 
 customer_button = tk.Button(button_frame, text="Customer Management", command=open_customer_window)
 customer_button.pack(pady=10)
+
+service_button = tk.Button(button_frame, text="Service Management", command=lambda:open_service_window(window))
+service_button.pack(pady=10)
 
 appointment_button =  tk.Button(button_frame, text="Appointment Management")
 appointment_button.pack(pady=10)
