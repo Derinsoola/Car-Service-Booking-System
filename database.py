@@ -133,9 +133,9 @@ def save_appointemnt(customer_id, service_id, appointment_date):
     cursor = connect.cursor()
     #creating appointments using ID's 
     cursor.execute("""INSERT INTO Appointments(
-    customer_id, service_id, appointment_date) VALUES (?,?,?)""", 
-    customer_id, service_id, appointment_date))
-   
+        customer_id, service_id, appointment_date) VALUES (?,?,?)""", 
+        (customer_id, service_id, appointment_date))
+    
     connect.commit()
     connect.close()
 
@@ -143,6 +143,7 @@ def save_appointemnt(customer_id, service_id, appointment_date):
 def get_appointments():
     connect = sqlite3.connect("car_service.db")
     cursor = connect.cursor()
+    #displaying names as opposed to the ID's 
     cursor.execute("""SELECT 
     Appointments.appointment_id, Customers.name, Services.service_name,
     Appointments.appointment_date
