@@ -153,4 +153,23 @@ def get_appointments():
     records = cursor.fetchall() 
     connect.close()
     return records
-    
+
+def update_appointment(appointment_id, customer_id, service_id, appointment date):
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+    cursor.execute("""UPDATE Appointments 
+        SET customer_id = ?, service_id = ?, appointment_date = ?
+        WHERE appointment_id = ?""", 
+        (customer_id, service_id, appointment_date, appointment_id))
+
+    connect.commit()
+    connect.close()
+
+def delete_appointment(appointment_id):
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+    #removing selected appointment
+    cursor.execute("""DELETE FROM Appointments
+        WHERE appointment_id = ?""", (appointment_id,)))
+    connect.close()
+                    
