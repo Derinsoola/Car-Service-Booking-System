@@ -128,6 +128,28 @@ def create_appointment_table():
     connect.commit()
     connect.close()
 
+def save_appointemnt(customer_id, service_id, appointment_date):
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+    #creating appointments using ID's 
+    cursor.execute("""INSERT INTO Appointments(
+    customer_id, service_id, appointment_date) VALUES (?,?,?)""", 
+    customer_id, service_id, appointment_date))
+   
+    connect.commit()
+    connect.close()
 
 
+def get_appointments():
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+    cursor.execute("""SELECT 
+    Appointments.appointment_id, Customers.name, Services.service_name,
+    Appointments.appointment_date
+        FROM Appointments
+        JOIN Customers ON Appointments.customer_id = Customers.id
+        JOIN Services ON Appointments.service_id = Services.service_id""")
+    records = cursor.fetchall() 
+    connect.close()
+    return records
     
