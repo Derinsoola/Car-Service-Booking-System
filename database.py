@@ -113,7 +113,20 @@ def delete_service():
     connect.commit()
     connect.close()
 
-
+def create_appointment_table():
+    connect = sqlite3.connect("car_service.db")
+    cursor = connect.cursor()
+    #linking id's to customer
+    cursor.execute("""CREATE TABLE IF NOT EXISTS Appointments ( 
+            appointment_id INTEGER PRIMARY KEY 
+        AUTOINCREMENT, 
+            customer_id, INTEGER NOT NULL, 
+            service_id, INTEGER NOT NULL,
+            appointment_date, TEXT NOT NULL,
+            FOREIGN KEY (customer_id) REFERENCES Customers (customer_id), 
+            FOREIGN KEY (service_id) REFERENCES Services (service_id))""")
+    connect.commit()
+    connect.close()
 
 
 
