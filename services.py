@@ -76,24 +76,21 @@ class ServiceWindow
   select_button.pack(side=tk.LEFT, padx=10)
   
   
-  def edit_service():
+  def edit_service(self):
     selected = service_data.selection()
     if not selected:
       messagebox.showwarning("Please select a service:")
         return
+    if not self.check_form():
+        return
+    
     service_info = self.service_data.item(selected[0], "values")
     service_id = service_info[0]
-    
-    
-    
-    update_service(service_id, name, price)
-    refresh_services()
+    update_service(service_id, self.service_name_entry.get(), float(self.price_entry.get()))
+    self.refresh_services()
     messagebox.showinfo("Service Updated!")
-    service_entry.delete( 0, tk.END)
-    price_entry.deleted(), tk.END)
-  
-  edit_button = tk.Button(button_frame, text="Edit Service:", command=edit_service)
-  edit_button.pack(side = tk.LEFT, padx=10)
+    self.clear_form()
+    
   
   def remove_service(self):
     selected = self.service_data.selection()
