@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 from database import save_customer, get_all_customers, update_customer, delete_customer
-from services import open_service_window
+from services import ServiceWindow
 from appointments import ApppointmentWindow
 
 window =  tk.Tk()
