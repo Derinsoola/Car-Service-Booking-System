@@ -76,7 +76,17 @@ class AppointmentWindow:
     self.refresh_appointments()
 
   def remove_appointments(self):
+    selected = self.table.selection()
+    if not selected:
+      messagebox.showwarning("Please select an appointment.")
+        return
+    if messagebox.askyesno("Delete your appointment?"):
 
+    delete_appointment(self.table.item(selected[0], "values")[0]
+    self.refresh_appointments()
 
 
   def refresh_appointments(self):
+      for row in self.table.get_children():
+        self.table.delete(row)
+        self.table.insert("", "end", values=appointment)
