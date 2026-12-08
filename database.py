@@ -1,5 +1,20 @@
 import sqlite3
 
+def create_customer_table():
+
+    connect = sqlite3.connect("car_service.db")
+
+    cursor = connect.cursor()
+
+    cursor.execute("""CREATE TABLE IF NOT EXISTS Customers (
+        customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL)""")
+
+    connect.commit()
+
+    connect.close()
+
 def save_customer(name, phone):
 
     connect = sqlite3.connect("car_service.db")
@@ -142,35 +157,47 @@ def save_appointemnt(customer_id, service_id, appointment_date):
 
 def get_appointments():
     connect = sqlite3.connect("car_service.db")
+    
     cursor = connect.cursor()
+    
     #displaying names as opposed to the ID's 
     cursor.execute("""SELECT 
     Appointments.appointment_id, Customers.name, Services.service_name,
     Appointments.appointment_date
-        FROM Appointments
-        JOIN Customers ON Appointments.customer_id = Customers.customer_id
-        JOIN Services ON Appointments.service_id = Services.service_id""")
+    FROM Appointments
+    JOIN Customers ON Appointments.customer_id = Customers.customer_id
+    JOIN Services ON Appointments.service_id = Services.service_id""")
+    
     records = cursor.fetchall() 
     connect.close()
     return records
 
 def update_appointment(appointment_id, customer_id, service_id, appointment date):
     connect = sqlite3.connect("car_service.db")
+    
     cursor = connect.cursor()
+    
     cursor.execute("""UPDATE Appointments 
-        SET customer_id = ?, service_id = ?, appointment_date = ?
-        WHERE appointment_id = ?""", 
-        (customer_id, service_id, appointment_date, appointment_id))
+    SET customer_id = ?, service_id = ?, appointment_date = ?
+    WHERE appointment_id = ?""", (customer_id, service_id, appointment_date, appointment_id))
 
     connect.commit()
     connect.close()
 
 def delete_appointment(appointment_id):
+    
     connect = sqlite3.connect("car_service.db")
+    
     cursor = connect.cursor()
+    
     #removing selected appointment
     cursor.execute("""DELETE FROM Appointments
         WHERE appointment_id = ?""", (appointment_id,)))
+    
     connect.commit()
+    
     connect.close()
                     
+create_customer_table()
+create_service_table()
+create_appointment_table()
