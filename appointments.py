@@ -60,4 +60,23 @@ class AppointmentWindow:
         customer_id = self.customer_box.get().split(", ")[0]
         service_id = self.service_box.get().split(", ")[0]
         save_appointment(customer_id, service_id, self.date_entry.get())
-        messagebox.showinfo("Successful!", "Appointment saved.")
+        messagebox.showinfo("Successful!", "Appointment saved")
+
+  def edit_appointment(self):
+    selected = self.table.selection()
+    if not selected:
+      messagebox.showwarning("Please select an appointment.")
+        return
+    if not self.check_form():
+      return
+    appointment_id = self.table.item(selected[0], "values")[0]
+    customer_id = self.customer.box.get().split(", ")[0]
+    service_id = self.service.box.get().split(", ")[0]
+    update_appointment(appointment_id, customer_id, service_id, self.date_entry.get())
+    self.refresh_appointments()
+
+  def remove_appointments(self):
+
+
+
+  def refresh_appointments(self):
