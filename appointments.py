@@ -13,19 +13,51 @@ class AppointmentWindow:
     tk.Label(self.window, text="Customer:").pack(pady=5)
     self.customer_list = []
     for customer in get_all_customers():
-  self.customer_list.append(str(customer[0]) + " - " + customer[1])
+      
+    self.customer_list.append(str(customer[0]) + ", " + customer[1])
     self.customer_box = ttk.Combobox(self.window, values=self.customer_list, state="readonly")
     self.customer_box.pack()
       #creating service dropdown
     tk.Label(self.window, text="Service:").pack(pady=5)
     self.service_list = []
     for service in get_all_services():
-        self.service_list.append(str(service[0]) + " - " + service[1])
+        self.service_list.append(str(service[0]) + ", " + service[1])
     self.service_box = ttk.Combobox(self.window, values=self.service_list, state="readonly")
     self.service_box.pack()
     tk.Label(self.window, text="Date (YYYY-MM-DD):").pack(pady=5)
     self.date_entry = tk.Entry(self.window)
     self.date_entry.pack()
-
+  #adding function buttons for appointments
     self.button_frame = tk.Frame(self.window)
     self.button_frame.pack(pady=20)
+    tk.Button(self.window, text="Add Appointment", command=self.add_appointment).pack()
+    tk.Button(self.button_frame, text="Edit Appointment", command=self.edit_appointment).pack(side=tk.LEFT, padx=10)
+    tk.Button(self.button_frame, text="Remove Appointment", command=self.remove_appointment).pack(side=tk.LEFT, padx=10)
+
+    columns = ("ID" , "Customer", "Service", "Date)
+    self.table = ttk.Treeview(self.window, columns=columns, show="headings")
+    for column in columns:
+        self.table.heading(column, text=column)
+        self.table.column(column, width=150, anchor="center")
+    self.table.pack(pady=10)
+    self.refresh_appointments()
+    
+    def check_form(self):
+        if not self.customer_box.get() or not self.service_box.get():
+            messagebox.showwarning("Please choose a customer and a service.")
+            return False
+        #rasing error if entered date is wrong
+        try:
+            datetime.strptime(self.date_entry.get(), "%Y-%m-%d")
+        except ValueError:
+            messagebox.showwarning("Date must be in YYYY-MM-DD.")
+            return False
+        return True
+
+    def add_appointment(self):
+        if not self.check_form():
+            return
+        customer_id = self.customer_box.get().split(", ")[0]
+        service_id = self.service_box.get().split(", ")[0]
+        save_appointment(customer_id, service_id, self.date_entry.get())
+        messagebox.showinfo("Successful!", "Appointment saved.")
