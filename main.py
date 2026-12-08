@@ -144,10 +144,10 @@ def open_customer_window():
 customer_button = tk.Button(button_frame, text="Customer Management", command=open_customer_window)
 customer_button.pack(pady=10)
 
-service_button = tk.Button(button_frame, text="Service Management", command=lambda:open_service_window(window))
+service_button = tk.Button(button_frame, text="Service Management", command=lambda: ServiceWindow(window))
 service_button.pack(pady=10)
 
-appointment_button =  tk.Button(button_frame, text="Appointment Management", command=lambda: AppointmentWindow(window))
+appointment_button = tk.Button(button_frame, text="Appointment Management", command=lambda: AppointmentWindow(window))
 appointment_button.pack(pady=10)
 
 order_button =  tk.Button(button_frame, text="Service Orders")
