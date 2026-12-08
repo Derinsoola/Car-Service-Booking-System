@@ -21,6 +21,9 @@ class ServiceWindow
     self.price_entry = tk.Entry(self.service_window, width=30)
     self.price_entry.pack(pady=5)
     
+    button_frame = tk.Frame(self.service_window)
+    button_frame.pack(pady=20)
+    
     self.service_data = ttk.Treeview(service_window, columns=("ID","Name", "Price"), show="headings", height=8)
     self.service.data.heading("ID", text="Service ID")
     self.service.data.heading("Name", text="Service Name")
@@ -29,10 +32,38 @@ class ServiceWindow
     self.service.data.column("Name", width=250, anchor="center")
     self.service.data.column("Price", width=250, anchor="center")
     self.service.data.pack(pady=10)
-    
-    button_frame = tk.Frame(self.service_window)
-    button_frame.pack(pady=20)
-  
+
+    select_button = tk.Button(button_frame, text="Select Service", command=self.select_service)
+    select_button.pack(side=tk.LEFT, padx=10)
+    edit_button = tk.Button(button_frame, text="Edit Service", command=self.edit_service)
+    edit_button.pack(side=tk.LEFT, padx=10)
+    remove_button = tk.Button(button_frame, text="Remove Service", command=self.remove_service)
+    remove_button.pack(side=tk.LEFT, padx=10)
+    self.refresh_services()
+
+  def check_form(self):
+    name = self.service_name_entry.get()
+    price = self.price_entry.get()
+    if not name.strip():
+      messagebox.showwarning("Warning", "Please enter service name.")
+        return False
+    if not price.strip():
+      messagebox.showwarning("Warning", "Please enter price.")
+        return False
+    try:
+        number = float(price)
+    except ValueError:
+        number = -1
+    if not 0 <= number < float("inf"):
+      messagebox.showwarning("Warning", "Price must be a positive number.")
+        return False
+      return True
+
+  def clear_form(self):
+    self.service_name_entry.delete(0, tk.END)
+    self.price_entry.delete(0, tk.END)
+
+ 
   def add_service(self):
     if not self.check_form():
       return
@@ -48,7 +79,6 @@ class ServiceWindow
     record = get_services()
     for Service in record:
       self.service_data.insert("", "end", values=Service)
-      
   
   def select_service(self):
     selected = service_data.selection()
